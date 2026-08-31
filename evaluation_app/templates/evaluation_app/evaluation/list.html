@@ -41,10 +41,10 @@
     <div class="list-search-card">
         <div class="list-search-input-container">
             <i class="bi bi-search list-search-icon"></i>
-            <input type="text" 
-                class="list-search-input" 
-                id="instantSearch" 
-                placeholder="{% trans 'Search evaluations by any field...' %}" 
+            <input type="text"
+                class="list-search-input"
+                id="instantSearch"
+                placeholder="{% trans 'Search evaluations by any field...' %}"
                 autocomplete="off">
             <button class="list-search-clear" type="button" id="clearSearch" style="display:none;">
                 <i class="bi bi-x-circle-fill"></i>
@@ -201,7 +201,7 @@
 {% endblock %}
 {% block extra_js %}
 <script>
-window.evaluationSearchConfig = {
+window.listSearchConfig = {
     forText: "{% trans 'for' %}",
     noResultsTitle: "{% trans 'No Results Found' %}",
     noResultsMessage: "{% trans 'No evaluations match your search. Try:' %}",
@@ -211,5 +211,5 @@ window.evaluationSearchConfig = {
     tipArabic: "{% trans 'Typing without diacritics for Arabic text' %}"
 };
 </script>
-<script src="{% static 'evaluation_app/js/evaluation_list_search.js' %}"></script>
+<script src="{% static 'evaluation_app/js/list_search.js' %}"></script>
 {% endblock %}

@@ -1,15 +1,20 @@
 /**
- * Evaluation List — client-side instant search with Arabic normalisation
- * Requires window.evaluationSearchConfig to be defined inline before this script:
+ * Single shared client-side search service for all list pages.
+ * Fully client-side (filters rows already in the DOM, no network requests)
+ * and has no timers/debounce — search runs only on an explicit key press
+ * (Enter to search, Escape to clear).
+ * Requires window.listSearchConfig to be defined inline before this script:
  * {
  *   forText, noResultsTitle, noResultsMessage,
  *   tipKeywords, tipSpelling, tipFewer, tipArabic
  * }
+ * Used by: evaluation/list, professor/list, participant/list, location/list,
+ *          contact/list, course/list, training/list, training/participant_list
  */
 document.addEventListener('DOMContentLoaded', function () {
     'use strict';
 
-    const cfg = window.evaluationSearchConfig || {};
+    const cfg = window.listSearchConfig || {};
 
     const searchInput = document.getElementById('instantSearch');
     const clearBtn    = document.getElementById('clearSearch');
@@ -24,7 +29,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function normalizeArabic(text) {
         if (!text) return '';
         text = text.toLowerCase().trim();
-        text = text.replace(/[\u064B-\u065F\u0670]/g, '');
+        text = text.replace(/[ً-ٰٟ]/g, '');
         text = text.replace(/[أإآ]/g, 'ا');
         text = text.replace(/ى/g, 'ي');
         text = text.replace(/ة/g, 'ه');
@@ -54,6 +59,7 @@ document.addEventListener('DOMContentLoaded', function () {
             });
             if (searchStats) searchStats.style.display = 'none';
             if (clearBtn)    clearBtn.style.display = 'none';
+            updateNoResultsMessage(totalRows, '');
             return;
         }
 
@@ -92,7 +98,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 noResultsDiv.className = 'alert alert-info mt-3';
                 noResultsDiv.innerHTML =
                     '<h5><i class="bi bi-info-circle"></i> ' + (cfg.noResultsTitle   || 'No Results Found') + '</h5>' +
-                    '<p>' + (cfg.noResultsMessage || 'No evaluations match your search. Try:') + '</p>' +
+                    '<p>' + (cfg.noResultsMessage || 'No results match your search. Try:') + '</p>' +
                     '<ul>' +
                     '<li>' + (cfg.tipKeywords || 'Using different keywords')                      + '</li>' +
                     '<li>' + (cfg.tipSpelling || 'Checking your spelling')                        + '</li>' +
@@ -103,7 +109,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (tableBody && tableBody.parentElement && tableBody.parentElement.parentElement) {
                     tableBody.parentElement.parentElement.appendChild(noResultsDiv);
                 } else {
-                    const tableDiv = document.querySelector('.table-responsive');
+                    const tableDiv = document.querySelector('.list-table-container, .professor-table-container, .list-table-responsive');
                     if (tableDiv && tableDiv.parentElement) {
                         tableDiv.parentElement.appendChild(noResultsDiv);
                     }
@@ -122,14 +128,18 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     if (searchInput) {
-        searchInput.addEventListener('input', performSearch);
         if (clearBtn) clearBtn.addEventListener('click', clearSearch);
         searchInput.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') clearSearch();
+            if (e.key === 'Escape') {
+                clearSearch();
+            } else if (e.key === 'Enter') {
+                e.preventDefault();
+                performSearch();
+            }
         });
     }
 
     if (totalRows > 0) {
-        console.log('Evaluation search initialised with ' + totalRows + ' rows.');
+        console.log('List search initialised with ' + totalRows + ' rows.');
     }
 });

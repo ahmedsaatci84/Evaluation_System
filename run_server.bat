@@ -36,6 +36,7 @@ if exist manage.py (
     timeout /t 3 /nobreak >nul
     start http://%LOCAL_IP%:8000/
     python manage.py runserver 0.0.0.0:8000
+   start http://%LOCAL_IP%:8000/
 ) else if exist app.py (
     echo Starting Flask server...
     timeout /t 3 /nobreak >nul

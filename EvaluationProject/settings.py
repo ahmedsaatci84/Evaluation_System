@@ -30,7 +30,7 @@ DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 ALLOWED_HOSTS = [
     'localhost',
     '127.0.0.1',
-    '127.20.10.2',
+    '127.20.10.3',
     '192.168.0.106',
     'MyEvaluation.SGNet',
     '*',  # Allow all hosts; restrict this in production to specific IPs
@@ -40,7 +40,7 @@ ALLOWED_HOSTS = [
 CSRF_TRUSTED_ORIGINS = [
     'http://localhost:8000',
     'http://127.0.0.1:8000',
-    'http://127.20.10.2:8000',
+    'http://127.20.10.3:8000',
     'http://192.168.0.106:8000',
     'http://MyEvaluation.SGNet:8000'
 ]
@@ -63,6 +63,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -105,10 +106,10 @@ DATABASES = {
     'default': {
         'ENGINE': 'mssql',
         'NAME': os.environ.get('DB_NAME', 'evaluation_db'),
-        'USER': os.environ.get('DB_USER', 'sa'),
-        'PASSWORD': os.environ.get('DB_PASSWORD', ''),
-        'HOST': os.environ.get('DB_HOST', 'localhost'),
-        'PORT': os.environ.get('DB_PORT', '1433'),
+        'USER': os.environ.get('DB_USER', 'saatci'),
+        'PASSWORD': os.environ.get('DB_PASSWORD', '159632'),
+        'HOST': os.environ.get('DB_HOST', 'DESKTOP-7CBAFOR\\SQLEXPRESS'),
+        'PORT': os.environ.get('DB_PORT', ''),
         'OPTIONS': {
             'driver': 'ODBC Driver 17 for SQL Server',
             'extra_params': 'TrustServerCertificate=yes',
@@ -173,6 +174,14 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 STATICFILES_DIRS = [
     BASE_DIR / 'evaluation_app' / 'static',
 ]
+STORAGES = {
+    "staticfiles": {
+        # Not the manifest variant: vendor CSS (e.g. bootstrap.min.css)
+        # references .map files that aren't shipped, which the manifest
+        # post-processor treats as a hard error.
+        "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
+    },
+}
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.0/ref/settings/#default-auto-field

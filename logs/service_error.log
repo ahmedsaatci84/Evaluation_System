@@ -909,3 +909,538 @@ Traceback (most recent call last):
   File "D:\evaluation_project_source\venv\Lib\site-packages\mssql\base.py", line 368, in get_new_connection
     conn = Database.connect(connstr, **args)
 django.db.utils.InterfaceError: ('28000', "[28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user 'sa'. (18456) (SQLDriverConnect); [28000] [Microsoft][ODBC Driver 17 for SQL Server]Invalid connection string attribute (0); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user 'sa'. (18456); [28000] [Microsoft][ODBC Driver 17 for SQL Server]Invalid connection string attribute (0)")
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap-icons.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/css/custom.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:django.request:Not Found: /static/evaluation_app/css/auth.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:django.request:Not Found: /static/evaluation_app/js/auth.js
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/js/bootstrap.bundle.min.js
+WARNING:django.request:Not Found: /ar/dashboard/
+WARNING:django.request:Not Found: /ar/dashboard/
+WARNING:django.request:Not Found: /auth/login/
+WARNING:django.request:Not Found: /auth/login/
+WARNING:django.request:Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING:django.request:Not Found: /auth/login/
+ERROR:django.request:Internal Server Error: /
+Traceback (most recent call last):
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\db\backends\base\base.py", line 275, in ensure_connection
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\utils\asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\db\backends\base\base.py", line 256, in connect
+    self.connection = self.get_new_connection(conn_params)
+                      ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\evaluation_project_source\venv\Lib\site-packages\mssql\base.py", line 368, in get_new_connection
+    conn = Database.connect(connstr, **args)
+pyodbc.InterfaceError: ('28000', "[28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user 'sa'. (18456) (SQLDriverConnect); [28000] [Microsoft][ODBC Driver 17 for SQL Server]Invalid connection string attribute (0); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user 'sa'. (18456); [28000] [Microsoft][ODBC Driver 17 for SQL Server]Invalid connection string attribute (0)")
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\evaluation_project_source\evaluation_app\views\home.py", line 35, in index
+    def index(request):
+    
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\db\models\query.py", line 620, in count
+    return self.query.get_count(using=self.db)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\db\models\sql\query.py", line 629, in get_count
+    return obj.get_aggregation(using, {"__count": Count("*")})["__count"]
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\db\models\sql\query.py", line 615, in get_aggregation
+    result = compiler.execute_sql(SINGLE)
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\db\models\sql\compiler.py", line 1549, in execute_sql
+    sql, params = self.as_sql()
+                  ~~~~~~~~~~~^^
+  File "D:\evaluation_project_source\venv\Lib\site-packages\mssql\compiler.py", line 240, in as_sql
+    supports_offset_clause = self.connection.sql_server_version >= 2012
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\utils\functional.py", line 47, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ~~~~~~~~~^^^^^^^^^^
+  File "D:\evaluation_project_source\venv\Lib\site-packages\mssql\base.py", line 468, in sql_server_version
+    with self.temporary_connection() as cursor:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Ahmed Saatci\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\db\backends\base\base.py", line 691, in temporary_connection
+    with self.cursor() as cursor:
+         ~~~~~~~~~~~^^
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\utils\asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\db\backends\base\base.py", line 316, in cursor
+    return self._cursor()
+           ~~~~~~~~~~~~^^
+  File "D:\evaluation_project_source\venv\Lib\site-packages\mssql\base.py", line 261, in _cursor
+    conn = super()._cursor()
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\db\backends\base\base.py", line 292, in _cursor
+    self.ensure_connection()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\utils\asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\db\backends\base\base.py", line 274, in ensure_connection
+    with self.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\db\backends\base\base.py", line 275, in ensure_connection
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\utils\asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\db\backends\base\base.py", line 256, in connect
+    self.connection = self.get_new_connection(conn_params)
+                      ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\evaluation_project_source\venv\Lib\site-packages\mssql\base.py", line 368, in get_new_connection
+    conn = Database.connect(connstr, **args)
+django.db.utils.InterfaceError: ('28000', "[28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user 'sa'. (18456) (SQLDriverConnect); [28000] [Microsoft][ODBC Driver 17 for SQL Server]Invalid connection string attribute (0); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user 'sa'. (18456); [28000] [Microsoft][ODBC Driver 17 for SQL Server]Invalid connection string attribute (0)")
+WARNING:django.request:Not Found: /favicon.ico
+ERROR:django.request:Internal Server Error: /
+Traceback (most recent call last):
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\db\backends\base\base.py", line 275, in ensure_connection
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\utils\asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\db\backends\base\base.py", line 256, in connect
+    self.connection = self.get_new_connection(conn_params)
+                      ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\evaluation_project_source\venv\Lib\site-packages\mssql\base.py", line 368, in get_new_connection
+    conn = Database.connect(connstr, **args)
+pyodbc.InterfaceError: ('28000', "[28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user 'sa'. (18456) (SQLDriverConnect); [28000] [Microsoft][ODBC Driver 17 for SQL Server]Invalid connection string attribute (0); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user 'sa'. (18456); [28000] [Microsoft][ODBC Driver 17 for SQL Server]Invalid connection string attribute (0)")
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\evaluation_project_source\evaluation_app\views\home.py", line 35, in index
+    def index(request):
+    
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\db\models\query.py", line 620, in count
+    return self.query.get_count(using=self.db)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\db\models\sql\query.py", line 629, in get_count
+    return obj.get_aggregation(using, {"__count": Count("*")})["__count"]
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\db\models\sql\query.py", line 615, in get_aggregation
+    result = compiler.execute_sql(SINGLE)
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\db\models\sql\compiler.py", line 1549, in execute_sql
+    sql, params = self.as_sql()
+                  ~~~~~~~~~~~^^
+  File "D:\evaluation_project_source\venv\Lib\site-packages\mssql\compiler.py", line 240, in as_sql
+    supports_offset_clause = self.connection.sql_server_version >= 2012
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\utils\functional.py", line 47, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ~~~~~~~~~^^^^^^^^^^
+  File "D:\evaluation_project_source\venv\Lib\site-packages\mssql\base.py", line 468, in sql_server_version
+    with self.temporary_connection() as cursor:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Ahmed Saatci\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\db\backends\base\base.py", line 691, in temporary_connection
+    with self.cursor() as cursor:
+         ~~~~~~~~~~~^^
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\utils\asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\db\backends\base\base.py", line 316, in cursor
+    return self._cursor()
+           ~~~~~~~~~~~~^^
+  File "D:\evaluation_project_source\venv\Lib\site-packages\mssql\base.py", line 261, in _cursor
+    conn = super()._cursor()
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\db\backends\base\base.py", line 292, in _cursor
+    self.ensure_connection()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\utils\asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\db\backends\base\base.py", line 274, in ensure_connection
+    with self.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\db\backends\base\base.py", line 275, in ensure_connection
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\utils\asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "D:\evaluation_project_source\venv\Lib\site-packages\django\db\backends\base\base.py", line 256, in connect
+    self.connection = self.get_new_connection(conn_params)
+                      ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\evaluation_project_source\venv\Lib\site-packages\mssql\base.py", line 368, in get_new_connection
+    conn = Database.connect(connstr, **args)
+django.db.utils.InterfaceError: ('28000', "[28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user 'sa'. (18456) (SQLDriverConnect); [28000] [Microsoft][ODBC Driver 17 for SQL Server]Invalid connection string attribute (0); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user 'sa'. (18456); [28000] [Microsoft][ODBC Driver 17 for SQL Server]Invalid connection string attribute (0)")
+WARNING:django.request:Not Found: /favicon.ico
+WARNING:django.request:Not Found: /auth/login/
+INFO:waitress:Serving on http://0.0.0.0:8000
+INFO:waitress:Serving on http://0.0.0.0:8000
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap-icons.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/css/custom.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:django.request:Not Found: /static/evaluation_app/css/dashboard.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/js/bootstrap.bundle.min.js
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /favicon.ico
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap-icons.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/css/dashboard.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/js/bootstrap.bundle.min.js
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:django.request:Not Found: /static/evaluation_app/css/custom.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap-icons.min.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:django.request:Not Found: /static/evaluation_app/css/custom.css
+WARNING:waitress.queue:Task queue depth is 2
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+WARNING:waitress.queue:Task queue depth is 2
+WARNING:django.request:Not Found: /static/evaluation_app/css/auth.css
+WARNING:waitress.queue:Task queue depth is 3
+WARNING:django.request:Not Found: /static/evaluation_app/js/auth.js
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/js/bootstrap.bundle.min.js
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap-icons.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:django.request:Not Found: /static/evaluation_app/css/custom.css
+WARNING:django.request:Not Found: /static/evaluation_app/css/auth.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:django.request:Not Found: /static/evaluation_app/js/auth.js
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/js/bootstrap.bundle.min.js
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap-icons.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/css/custom.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:waitress.queue:Task queue depth is 2
+WARNING:django.request:Not Found: /static/evaluation_app/css/auth.css
+WARNING:django.request:Not Found: /static/evaluation_app/js/auth.js
+WARNING:waitress.queue:Task queue depth is 2
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/js/bootstrap.bundle.min.js
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:waitress.queue:Task queue depth is 2
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap-icons.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/js/auth.js
+WARNING:django.request:Not Found: /static/evaluation_app/css/auth.css
+WARNING:waitress.queue:Task queue depth is 2
+WARNING:django.request:Not Found: /static/evaluation_app/css/custom.css
+WARNING:waitress.queue:Task queue depth is 3
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/js/bootstrap.bundle.min.js
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap-icons.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /static/evaluation_app/css/custom.css
+WARNING:django.request:Not Found: /static/evaluation_app/css/dashboard.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/js/bootstrap.bundle.min.js
+WARNING:django.request:Not Found: /favicon.ico
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/css/custom.css
+WARNING:django.request:Not Found: /static/evaluation_app/css/dashboard.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap-icons.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/js/bootstrap.bundle.min.js
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap-icons.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/css/custom.css
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /static/evaluation_app/css/dashboard.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/js/bootstrap.bundle.min.js
+WARNING:django.request:Not Found: /static/evaluation_app/css/dashboard.css
+WARNING:django.request:Not Found: /favicon.ico
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap-icons.min.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:waitress.queue:Task queue depth is 2
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/js/auth.js
+WARNING:django.request:Not Found: /static/evaluation_app/css/auth.css
+WARNING:waitress.queue:Task queue depth is 2
+WARNING:django.request:Not Found: /static/evaluation_app/css/custom.css
+WARNING:waitress.queue:Task queue depth is 2
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/js/bootstrap.bundle.min.js
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap-icons.min.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:waitress.queue:Task queue depth is 2
+WARNING:django.request:Not Found: /static/evaluation_app/js/auth.js
+WARNING:django.request:Not Found: /static/evaluation_app/css/auth.css
+WARNING:django.request:Not Found: /static/evaluation_app/css/custom.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/js/bootstrap.bundle.min.js
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap-icons.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/js/bootstrap.bundle.min.js
+WARNING:django.request:Not Found: /static/evaluation_app/css/about.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:django.request:Not Found: /static/evaluation_app/css/custom.css
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /static/evaluation_app/css/about.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap-icons.min.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:django.request:Not Found: /static/evaluation_app/css/custom.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+WARNING:waitress.queue:Task queue depth is 2
+WARNING:waitress.queue:Task queue depth is 3
+WARNING:waitress.queue:Task queue depth is 4
+WARNING:django.request:Not Found: /static/evaluation_app/css/auth.css
+WARNING:django.request:Not Found: /static/evaluation_app/js/auth.js
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/js/bootstrap.bundle.min.js
+WARNING:django.request:Not Found: /auth/login/
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+INFO:waitress:Serving on http://0.0.0.0:8000
+WARNING:django.request:Not Found: /auth/login/
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+INFO:waitress:Serving on http://0.0.0.0:8000
+INFO:waitress:Serving on http://0.0.0.0:8000
+INFO:waitress:Serving on http://0.0.0.0:8000
+INFO:waitress:Serving on http://0.0.0.0:8000
+WARNING:django.request:Not Found: /static/admin/css/base.css
+WARNING:django.request:Not Found: /static/admin/css/dark_mode.css
+WARNING:django.request:Not Found: /static/admin/css/nav_sidebar.css
+WARNING:django.request:Not Found: /static/admin/css/login.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:waitress.queue:Task queue depth is 2
+WARNING:django.request:Not Found: /static/admin/css/responsive.css
+WARNING:django.request:Not Found: /static/admin/js/theme.js
+WARNING:django.request:Not Found: /static/admin/js/nav_sidebar.js
+WARNING:django.request:Not Found: /favicon.ico
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap-icons.min.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:django.request:Not Found: /static/evaluation_app/css/custom.css
+WARNING:django.request:Not Found: /static/evaluation_app/css/dashboard.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/js/bootstrap.bundle.min.js
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap-icons.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/css/custom.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:waitress.queue:Task queue depth is 2
+WARNING:waitress.queue:Task queue depth is 3
+WARNING:waitress.queue:Task queue depth is 4
+WARNING:django.request:Not Found: /static/evaluation_app/css/ai_chatbot.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/js/bootstrap.bundle.min.js
+WARNING:django.request:Not Found: /static/evaluation_app/css/dashboard.css
+WARNING:waitress.queue:Task queue depth is 2
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /static/evaluation_app/js/ai_chatbot.js
+WARNING:django.request:Not Found: /static/evaluation_app/css/ai_chatbot.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/css/custom.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap-icons.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/css/logout.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/js/bootstrap.bundle.min.js
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:django.request:Not Found: /static/evaluation_app/js/logout.js
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /static/evaluation_app/js/ai_chatbot.js
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/css/custom.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap-icons.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:django.request:Not Found: /static/evaluation_app/css/dashboard.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/js/bootstrap.bundle.min.js
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:django.request:Not Found: /static/evaluation_app/css/auth.css
+WARNING:waitress.queue:Task queue depth is 2
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap-icons.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/css/custom.css
+WARNING:django.request:Not Found: /static/evaluation_app/js/auth.js
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/js/bootstrap.bundle.min.js
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap-icons.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/css/custom.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:django.request:Not Found: /static/evaluation_app/css/auth.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/js/bootstrap.bundle.min.js
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /static/evaluation_app/js/auth.js
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap-icons.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/css/custom.css
+WARNING:django.request:Not Found: /static/evaluation_app/css/auth.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+WARNING:django.request:Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap-icons.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/css/custom.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:django.request:Not Found: /static/evaluation_app/js/auth.js
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:django.request:Not Found: /static/evaluation_app/css/auth.css
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/js/bootstrap.bundle.min.js
+WARNING:django.request:Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap-icons.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/js/bootstrap.bundle.min.js
+WARNING:django.request:Not Found: /static/evaluation_app/css/custom.css
+WARNING:django.request:Not Found: /static/evaluation_app/css/auth.css
+WARNING:django.request:Not Found: /static/evaluation_app/js/auth.js
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap-icons.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/css/custom.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/js/bootstrap.bundle.min.js
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /static/evaluation_app/css/auth.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:django.request:Not Found: /static/evaluation_app/js/auth.js
+WARNING:django.request:Not Found: /favicon.ico
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:waitress.queue:Task queue depth is 2
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap-icons.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/css/auth.css
+WARNING:django.request:Not Found: /static/evaluation_app/css/custom.css
+WARNING:django.request:Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap-icons.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/js/bootstrap.bundle.min.js
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/css/custom.css
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /static/evaluation_app/js/auth.js
+WARNING:django.request:Not Found: /static/evaluation_app/css/auth.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/js/bootstrap.bundle.min.js
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /favicon.ico
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap-icons.min.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:waitress.queue:Task queue depth is 2
+WARNING:django.request:Not Found: /static/evaluation_app/css/custom.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/js/bootstrap.bundle.min.js
+WARNING:django.request:Not Found: /static/evaluation_app/css/dashboard.css
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap-icons.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/css/custom.css
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:django.request:Not Found: /static/evaluation_app/css/dashboard.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/js/bootstrap.bundle.min.js
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /favicon.ico
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap-icons.min.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:waitress.queue:Task queue depth is 2
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/js/auth.js
+WARNING:django.request:Not Found: /static/evaluation_app/css/auth.css
+WARNING:django.request:Not Found: /static/evaluation_app/css/custom.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:waitress.queue:Task queue depth is 2
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/js/bootstrap.bundle.min.js
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:waitress.queue:Task queue depth is 2
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap-icons.min.css
+WARNING:waitress.queue:Task queue depth is 2
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+WARNING:waitress.queue:Task queue depth is 2
+WARNING:django.request:Not Found: /static/evaluation_app/js/auth.js
+WARNING:django.request:Not Found: /static/evaluation_app/css/custom.css
+WARNING:django.request:Not Found: /static/evaluation_app/css/auth.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/js/bootstrap.bundle.min.js
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/js/bootstrap.bundle.min.js
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap-icons.min.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:waitress.queue:Task queue depth is 2
+WARNING:waitress.queue:Task queue depth is 3
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/css/custom.css
+WARNING:django.request:Not Found: /static/evaluation_app/js/auth.js
+WARNING:django.request:Not Found: /static/evaluation_app/css/auth.css
+WARNING:waitress.queue:Task queue depth is 2
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/js/bootstrap.bundle.min.js
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap.min.css
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:waitress.queue:Task queue depth is 2
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/bootstrap-icons.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/js/auth.js
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/css/all.min.css
+WARNING:django.request:Not Found: /static/evaluation_app/css/auth.css
+WARNING:waitress.queue:Task queue depth is 2
+WARNING:django.request:Not Found: /static/evaluation_app/css/custom.css
+WARNING:django.request:Not Found: /static/evaluation_app/vendor/js/bootstrap.bundle.min.js
+WARNING:waitress.queue:Task queue depth is 1
+WARNING:django.request:Not Found: /static/evaluation_app/js/main.js
+INFO:waitress:Serving on http://0.0.0.0:8000
+INFO:waitress:Serving on http://0.0.0.0:8000
+INFO:waitress:Serving on http://0.0.0.0:8000

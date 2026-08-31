@@ -37,46 +37,25 @@
 
 <!-- Enhanced Search Section -->
 <div class="list-search-card">
-    <form method="get" action="{% url 'participant_list' %}" id="searchForm">
-        <div class="list-search-wrapper">
-            <div class="list-search-input-container">
-                <i class="bi bi-search list-search-icon"></i>
-                <input type="text" 
-                       name="search" 
-                       class="list-search-input" 
-                       id="searchInput"
-                       placeholder="{% trans 'Search participants by name, ID, phone, or email...' %}" 
-                       value="{{ search_query|default:'' }}" 
-                       autocomplete="off">
-                <div class="list-search-loading" id="searchLoading">
-                    <div class="list-search-spinner"></div>
-                </div>
-                {% if search_query %}
-                <a href="{% url 'participant_list' %}" class="list-search-clear">
-                    <i class="bi bi-x-circle-fill"></i>
-                </a>
-                {% endif %}
-            </div>
+    <div class="list-search-input-container">
+        <i class="bi bi-search list-search-icon"></i>
+        <input type="text"
+               class="list-search-input"
+               id="instantSearch"
+               placeholder="{% trans 'Search participants by name, ID, phone, or email...' %}"
+               autocomplete="off">
+        <button class="list-search-clear" type="button" id="clearSearch" style="display:none;">
+            <i class="bi bi-x-circle-fill"></i>
+        </button>
+    </div>
+    <div id="searchStats" class="list-search-info-bar" style="display:none;">
+        <div class="search-query-badge">
+            <i class="bi bi-filter-circle-fill"></i>
+            <span class="match-count" id="matchCount">0</span> {% trans "result(s)" %}
+            <span class="search-term-text" id="searchTerm"></span>
         </div>
-        {% if search_query %}
-        <div class="list-search-info-bar">
-            <div class="search-query-badge">
-                <i class="bi bi-filter-circle-fill"></i>
-                <span class="search-query-label">{% trans "Searching for:" %}</span>
-                <strong>"{{ search_query }}"</strong>
-            </div>
-            <div class="search-results-badge">
-                <i class="bi bi-check-circle-fill"></i>
-                <strong>{{ results_count }}</strong> {% trans "result(s)" %}
-            </div>
-        </div>
-        {% endif %}
-    </form>
+    </div>
 </div>
-
-{% block extra_js %}
-<script src="{% static 'evaluation_app/js/list_search.js' %}"></script>
-{% endblock %}
 
 {% if participants %}
     <!-- Modern Table Layout -->
@@ -192,4 +171,18 @@
     {% endif %}
 </div>
 {% endif %}
+{% endblock %}
+{% block extra_js %}
+<script>
+window.listSearchConfig = {
+    forText: "{% trans 'for' %}",
+    noResultsTitle: "{% trans 'No Results Found' %}",
+    noResultsMessage: "{% trans 'No participants match your search. Try:' %}",
+    tipKeywords: "{% trans 'Using different keywords' %}",
+    tipSpelling: "{% trans 'Checking your spelling' %}",
+    tipFewer: "{% trans 'Using fewer search terms' %}",
+    tipArabic: "{% trans 'Typing without diacritics for Arabic text' %}"
+};
+</script>
+<script src="{% static 'evaluation_app/js/list_search.js' %}"></script>
 {% endblock %}

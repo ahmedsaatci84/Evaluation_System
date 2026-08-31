@@ -37,46 +37,25 @@
 
 <!-- Enhanced Search Section -->
 <div class="professor-search-card">
-    <form method="get" action="{% url 'professor_list' %}" id="searchForm">
-        <div class="professor-search-wrapper">
-            <div class="professor-search-input-container">
-                <i class="bi bi-search professor-search-icon"></i>
-                <input type="text" 
-                       name="search" 
-                       class="professor-search-input" 
-                       id="searchInput"
-                       placeholder="{% trans 'Search professors by name, ID, or phone number...' %}" 
-                       value="{{ search_query|default:'' }}" 
-                       autocomplete="off">
-                <div class="professor-search-loading" id="searchLoading">
-                    <div class="professor-search-spinner"></div>
-                </div>
-                {% if search_query %}
-                <a href="{% url 'professor_list' %}" class="professor-search-clear">
-                    <i class="bi bi-x-circle-fill"></i>
-                </a>
-                {% endif %}
-            </div>
+    <div class="professor-search-input-container">
+        <i class="bi bi-search professor-search-icon"></i>
+        <input type="text"
+               class="professor-search-input"
+               id="instantSearch"
+               placeholder="{% trans 'Search professors by name, ID, or phone number...' %}"
+               autocomplete="off">
+        <button class="professor-search-clear" type="button" id="clearSearch" style="display:none;">
+            <i class="bi bi-x-circle-fill"></i>
+        </button>
+    </div>
+    <div id="searchStats" class="professor-search-info-bar" style="display:none;">
+        <div class="search-query-badge">
+            <i class="bi bi-filter-circle-fill"></i>
+            <span class="match-count" id="matchCount">0</span> {% trans "result(s)" %}
+            <span class="search-term-text" id="searchTerm"></span>
         </div>
-        {% if search_query %}
-        <div class="professor-search-info-bar">
-            <div class="search-query-badge">
-                <i class="bi bi-filter-circle-fill"></i>
-                <span class="search-query-label">{% trans "Searching for:" %}</span>
-                <strong>"{{ search_query }}"</strong>
-            </div>
-            <div class="search-results-badge">
-                <i class="bi bi-check-circle-fill"></i>
-                <strong>{{ results_count }}</strong> {% trans "result(s)" %}
-            </div>
-        </div>
-        {% endif %}
-    </form>
+    </div>
 </div>
-
-{% block extra_js %}
-<script src="{% static 'evaluation_app/js/list_search.js' %}"></script>
-{% endblock %}
 
 {% if professors %}
     <div class="professor-table-container">
@@ -188,4 +167,18 @@
     {% endif %}
 </div>
 {% endif %}
+{% endblock %}
+{% block extra_js %}
+<script>
+window.listSearchConfig = {
+    forText: "{% trans 'for' %}",
+    noResultsTitle: "{% trans 'No Results Found' %}",
+    noResultsMessage: "{% trans 'No professors match your search. Try:' %}",
+    tipKeywords: "{% trans 'Using different keywords' %}",
+    tipSpelling: "{% trans 'Checking your spelling' %}",
+    tipFewer: "{% trans 'Using fewer search terms' %}",
+    tipArabic: "{% trans 'Typing without diacritics for Arabic text' %}"
+};
+</script>
+<script src="{% static 'evaluation_app/js/list_search.js' %}"></script>
 {% endblock %}
