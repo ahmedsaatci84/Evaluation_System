@@ -1,0 +1,28 @@
+{
+  "welcomeBack": "مرحباً بعودتك، {username}!",
+  "accountCreated": "تم إنشاء الحساب بنجاح! يمكنك الآن تسجيل الدخول.",
+  "loggedOut": "تم تسجيل الخروج بنجاح.",
+  "profileUpdated": "تم تحديث الملف الشخصي بنجاح.",
+  "passwordChanged": "تم تغيير كلمة المرور بنجاح.",
+  "created": "تم إنشاء {entity} بنجاح!",
+  "updated": "تم تحديث {entity} بنجاح!",
+  "deleted": "تم حذف {entity} بنجاح!",
+  "contactReceived": "شكراً {name}! تم استلام رسالتك.",
+  "systemOpened": "تم فتح النظام بنجاح.",
+  "systemClosed": "تم إغلاق النظام بنجاح.",
+  "settingsUpdated": "تم تحديث إعدادات النظام بنجاح.",
+  "backupCreated": "تم إنشاء النسخة الاحتياطية بنجاح! الملف: {filename}",
+  "backupRestored": "تمت استعادة قاعدة البيانات بنجاح من: {filename}",
+  "backupDeleted": "تم حذف النسخة الاحتياطية: {filename}",
+  "entities": {
+    "user": "المستخدم",
+    "professor": "الأستاذ",
+    "course": "المادة الدراسية",
+    "location": "الموقع",
+    "participant": "المشارك",
+    "trainingSession": "الدورة التدريبية",
+    "trainingParticipant": "مشارك الدورة",
+    "evaluation": "التقييم",
+    "contactMessage": "رسالة الاتصال"
+  }
+}

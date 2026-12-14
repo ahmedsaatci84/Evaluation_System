@@ -1,0 +1,31 @@
+# Node
+node_modules/
+apps/backend/dist/
+apps/backend/backups/
+apps/backend/tsconfig.build.tsbuildinfo
+apps/frontend/dist/
+apps/frontend/.angular/
+npm-debug.log*
+*.log
+
+# Env
+.env
+.env.docker
+apps/backend/.env
+apps/frontend/.env
+
+# Editors / OS
+.vscode/
+.idea/
+.kilo/
+.DS_Store
+Thumbs.db
+
+
+# Real participant data (kept locally for the import script, not in git)
+data/participants.csv
+
+# AI editor skills
+.agents/
+.claude/
+skills-lock.json

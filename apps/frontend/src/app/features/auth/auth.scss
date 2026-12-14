@@ -1,0 +1,5 @@
+/* Auth-page visuals (.auth-wrap, .auth-card, .brand-mark …) live in the global styles.scss
+   so login, register, contact and maintenance share one implementation. */
+:host {
+  display: block;
+}

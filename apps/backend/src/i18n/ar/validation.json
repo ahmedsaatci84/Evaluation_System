@@ -1,0 +1,21 @@
+{
+  "isNotEmpty": "الحقل {property} لا يمكن أن يكون فارغاً",
+  "isString": "الحقل {property} يجب أن يكون نصاً",
+  "isInt": "الحقل {property} يجب أن يكون عدداً صحيحاً",
+  "isNumber": "الحقل {property} يجب أن يكون رقماً",
+  "isBoolean": "الحقل {property} يجب أن يكون قيمة منطقية",
+  "isEmail": "الحقل {property} يجب أن يكون بريداً إلكترونياً صالحاً",
+  "isDateString": "الحقل {property} يجب أن يكون تاريخاً صالحاً (YYYY-MM-DD)",
+  "isEnum": "الحقل {property} يجب أن يكون إحدى القيم المسموح بها",
+  "isIn": "الحقل {property} يجب أن يكون إحدى القيم المسموح بها",
+  "isArray": "الحقل {property} يجب أن يكون قائمة",
+  "isOptional": "الحقل {property} غير صالح",
+  "min": "الحقل {property} يجب ألا يقل عن {constraint1}",
+  "max": "الحقل {property} يجب ألا يزيد عن {constraint1}",
+  "minLength": "الحقل {property} يجب أن يحتوي على {constraint1} أحرف على الأقل",
+  "maxLength": "الحقل {property} يجب ألا يتجاوز {constraint1} حرفاً",
+  "matches": "صيغة الحقل {property} غير صالحة",
+  "arrayNotEmpty": "الحقل {property} لا يمكن أن يكون فارغاً",
+  "isPositive": "الحقل {property} يجب أن يكون رقماً موجباً",
+  "whitelistValidation": "الحقل {property} غير مسموح به"
+}

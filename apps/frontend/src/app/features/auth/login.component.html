@@ -1,0 +1,70 @@
+<div class="auth-wrap">
+  <div class="auth-top">
+    <span class="brand-mark">
+      <span class="brand-logo"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i></span>
+      <span>{{ 'app.title' | t }}</span>
+    </span>
+    <div class="auth-top-controls">
+      <button type="button" class="icon-btn on-dark" (click)="i18n.toggle()" [attr.aria-label]="'ui.switchLanguage' | t">
+        <i class="bi bi-translate" aria-hidden="true"></i>
+        <span>{{ i18n.lang() === 'en' ? 'العربية' : 'EN' }}</span>
+      </button>
+      <button type="button" class="icon-btn on-dark" (click)="theme.toggle()" [attr.aria-label]="'ui.toggleTheme' | t">
+        <i class="bi bi-circle-half" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="auth-card app-card">
+    <div class="auth-icon"><i class="bi bi-shield-lock-fill" aria-hidden="true"></i></div>
+    <h1 class="auth-title">{{ 'auth.welcomeBack' | t }}</h1>
+    <p class="auth-sub">{{ 'auth.signInSubtitle' | t }}</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="mb-3">
+        <label class="form-label" for="login-username">{{ 'auth.username' | t }}</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-person" aria-hidden="true"></i></span>
+          <input id="login-username" type="text" class="form-control" formControlName="username" autocomplete="username" />
+        </div>
+      </div>
+      <div class="mb-4">
+        <label class="form-label" for="login-password">{{ 'auth.password' | t }}</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-key" aria-hidden="true"></i></span>
+          <input
+            id="login-password"
+            [type]="showPassword() ? 'text' : 'password'"
+            class="form-control"
+            formControlName="password"
+            autocomplete="current-password"
+          />
+          <button
+            type="button"
+            class="btn btn-outline-secondary pw-toggle"
+            (click)="showPassword.set(!showPassword())"
+            [attr.aria-pressed]="showPassword()"
+            [attr.aria-label]="'auth.password' | t"
+          >
+            <i class="bi" [class.bi-eye]="!showPassword()" [class.bi-eye-slash]="showPassword()" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-app-primary btn-lg w-100" [disabled]="loading()">
+        @if (loading()) {
+          <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+        }
+        {{ 'nav.login' | t }}
+      </button>
+    </form>
+
+    <p class="auth-foot">
+      {{ 'auth.noAccount' | t }} <a routerLink="/register">{{ 'auth.registerHere' | t }}</a>
+    </p>
+    <p class="auth-foot mt-2">
+      <a routerLink="/contact"><i class="bi bi-envelope" aria-hidden="true"></i> {{ 'nav.contact' | t }}</a>
+    </p>
+  </div>
+
+  <div class="auth-tagline">{{ 'app.tagline' | t }}</div>
+</div>

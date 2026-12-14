@@ -1,0 +1,77 @@
+<div class="auth-wrap">
+  <div class="auth-top">
+    <a class="brand-mark" routerLink="/login">
+      <span class="brand-logo"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i></span>
+      <span>{{ 'app.title' | t }}</span>
+    </a>
+    <div class="auth-top-controls">
+      <button type="button" class="icon-btn on-dark" (click)="i18n.toggle()" [attr.aria-label]="'ui.switchLanguage' | t">
+        <i class="bi bi-translate" aria-hidden="true"></i>
+        <span>{{ i18n.lang() === 'en' ? 'العربية' : 'EN' }}</span>
+      </button>
+      <button type="button" class="icon-btn on-dark" (click)="theme.toggle()" [attr.aria-label]="'ui.toggleTheme' | t">
+        <i class="bi bi-circle-half" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="auth-card auth-wide app-card">
+    <div class="auth-icon warm"><i class="bi bi-person-plus-fill" aria-hidden="true"></i></div>
+    <h1 class="auth-title">{{ 'auth.createAccount' | t }}</h1>
+    <p class="auth-sub">{{ 'auth.registerSubtitle' | t }}</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label" for="reg-username">{{ 'auth.username' | t }}</label>
+          <input id="reg-username" type="text" class="form-control" formControlName="username" autocomplete="username" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="reg-email">{{ 'common.email' | t }}</label>
+          <input id="reg-email" type="email" class="form-control" formControlName="email" autocomplete="email" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="reg-first">{{ 'auth.firstName' | t }}</label>
+          <input id="reg-first" type="text" class="form-control" formControlName="firstName" autocomplete="given-name" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="reg-last">{{ 'auth.lastName' | t }}</label>
+          <input id="reg-last" type="text" class="form-control" formControlName="lastName" autocomplete="family-name" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="reg-phone">{{ 'common.phone' | t }}</label>
+          <input id="reg-phone" type="tel" class="form-control" formControlName="phone" autocomplete="tel" />
+        </div>
+        <div class="col-md-6 d-none d-md-block"></div>
+        <div class="col-md-6">
+          <label class="form-label" for="reg-pass">{{ 'auth.password' | t }}</label>
+          <input id="reg-pass" type="password" class="form-control" formControlName="password" autocomplete="new-password" />
+          <small class="text-app-muted">{{ 'auth.passwordHint' | t }}</small>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="reg-pass2">{{ 'auth.confirmPassword' | t }}</label>
+          <input id="reg-pass2" type="password" class="form-control" formControlName="passwordConfirm" autocomplete="new-password" />
+          @if (form.errors?.['mismatch'] && form.get('passwordConfirm')?.touched) {
+            <small class="text-danger" role="alert">{{ 'auth.passwordMismatch' | t }}</small>
+          }
+        </div>
+      </div>
+
+      <div class="alert alert-info d-flex gap-2 align-items-start mt-4 mb-4 py-2 small">
+        <i class="bi bi-info-circle mt-1" aria-hidden="true"></i>
+        <span>{{ 'auth.registerNote' | t }}</span>
+      </div>
+
+      <button type="submit" class="btn btn-app-primary btn-lg w-100" [disabled]="loading()">
+        @if (loading()) {
+          <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+        }
+        {{ 'auth.createAccount' | t }}
+      </button>
+    </form>
+
+    <p class="auth-foot">
+      {{ 'auth.haveAccount' | t }} <a routerLink="/login">{{ 'auth.loginHere' | t }}</a>
+    </p>
+  </div>
+</div>

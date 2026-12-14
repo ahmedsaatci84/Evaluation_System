@@ -1,64 +1,105 @@
+# Evaluation System: NestJS API + Angular (nginx) + MySQL.
+#
+#   cp .env.docker.example .env.docker      # then edit the secrets
+#   docker compose up -d --build            # app on http://localhost:8080
+#
+# Optional extras (Compose profiles):
+#   docker compose --profile ai up -d       # + Ollama for the AI assistant
+#   docker compose --profile tools up -d    # + phpMyAdmin on http://localhost:5050
+name: evaluation
+
+x-env: &env-file
+  env_file:
+    - path: .env.docker
+      required: true
+
 services:
 
-  # ── Django + Waitress ────────────────────────────────────────────────────────
-  web:
-    build: .
-    container_name: evaluation_web
+  # ── MySQL ──────────────────────────────────────────────────────────────────
+  mysql:
+    image: mysql:8.4
+    container_name: evaluation_mysql
     restart: unless-stopped
+    <<: *env-file
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - mysql_data:/var/lib/mysql
     ports:
-      - "8000:8000"
-    env_file:
-      - .env
+      # Host port 3307 so it doesn't clash with a MySQL already installed on the machine.
+      - "${MYSQL_HOST_PORT:-3307}:3306"
+    healthcheck:
+      # The TCP ping only succeeds once the real server is up (the first-run init server has networking off).
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u\"$$MYSQL_USER\" -p\"$$MYSQL_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  # ── NestJS API ─────────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./apps/backend
+      args:
+        MYSQL_CLIENT_SERIES: mysql-8.4-lts   # keep in step with the mysql image version
+    image: evaluation-backend
+    container_name: evaluation_backend
+    restart: unless-stopped
+    <<: *env-file
     environment:
-      # Point the ollama Python library at the ollama container
+      NODE_ENV: production
+      PORT: "3000"
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      BACKUP_DIR: /app/backups
       OLLAMA_HOST: http://ollama:11434
     volumes:
-      - ./logs:/app/logs
-      - ./backups:/app/backups
-      # staticfiles are built into the image but mount for easy inspection
-      - static_volume:/app/staticfiles
+      - backups:/app/backups
     depends_on:
-      db:
+      mysql:
         condition: service_healthy
-      ollama:
-        condition: service_started
-
-  # ── Microsoft SQL Server 2019 ────────────────────────────────────────────────
-  db:
-    image: mcr.microsoft.com/mssql/server:2019-latest
-    container_name: evaluation_db
-    restart: unless-stopped
-    environment:
-      SA_PASSWORD: ${SA_PASSWORD}
-      ACCEPT_EULA: "Y"
-      MSSQL_PID: Express       # free tier; change to Developer or Standard if needed
-    ports:
-      - "1433:1433"            # expose so you can connect with SSMS from the host
-    volumes:
-      - mssql_data:/var/opt/mssql
     healthcheck:
-      # $$SA_PASSWORD → $SA_PASSWORD inside the container shell
-      test: >
-        /opt/mssql-tools/bin/sqlcmd
-        -S localhost -U sa -P "$$SA_PASSWORD"
-        -Q "SELECT 1" -b -o /dev/null
-      interval: 10s
-      timeout: 10s
-      retries: 12
-      start_period: 40s        # SQL Server is slow to initialise on first run
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/system/status').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
 
-  # ── Ollama (local LLM) ───────────────────────────────────────────────────────
+  # ── Angular SPA served by nginx (proxies /api to the backend) ──────────────
+  frontend:
+    build: ./apps/frontend
+    image: evaluation-frontend
+    container_name: evaluation_frontend
+    restart: unless-stopped
+    ports:
+      - "${APP_HOST_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  # ── Ollama (optional, profile "ai") ────────────────────────────────────────
+  # First run: docker compose exec ollama ollama pull llama3.2
   ollama:
     image: ollama/ollama
     container_name: evaluation_ollama
     restart: unless-stopped
-    ports:
-      - "11434:11434"
+    profiles: ["ai"]
     volumes:
-      # Models are large — persist them across container rebuilds
       - ollama_models:/root/.ollama
 
+  # ── phpMyAdmin (optional, profile "tools") ─────────────────────────────────
+  phpmyadmin:
+    image: phpmyadmin
+    container_name: evaluation_phpmyadmin
+    restart: unless-stopped
+    profiles: ["tools"]
+    environment:
+      PMA_HOST: mysql
+    ports:
+      - "${PHPMYADMIN_HOST_PORT:-5050}:80"
+    depends_on:
+      - mysql
+
 volumes:
-  mssql_data:
+  mysql_data:
+  backups:
   ollama_models:
-  static_volume:

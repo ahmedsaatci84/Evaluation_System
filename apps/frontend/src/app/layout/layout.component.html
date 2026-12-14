@@ -1,0 +1,100 @@
+<div class="shell" [class.is-collapsed]="collapsed()" [class.is-mobile-open]="mobileOpen()">
+  <aside class="sidebar" id="app-sidebar" [attr.aria-label]="'app.title' | t">
+    <a class="sidebar-brand" routerLink="/dashboard/home">
+      <span class="brand-logo"><i class="bi bi-mortarboard-fill"></i></span>
+      <span class="brand-text">
+        <span class="brand-name">{{ 'app.title' | t }}</span>
+        <span class="brand-tag">{{ 'app.tagline' | t }}</span>
+      </span>
+    </a>
+
+    <nav class="sidebar-nav">
+      @for (group of nav(); track group.labelKey) {
+        <div class="nav-group">
+          <div class="nav-group-label">{{ group.labelKey | t }}</div>
+          <ul>
+            @for (item of group.items; track item.link) {
+              <li>
+                <a
+                  [routerLink]="item.link"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: !!item.exact }"
+                  #rla="routerLinkActive"
+                  [attr.aria-current]="rla.isActive ? 'page' : null"
+                >
+                  <i class="bi {{ item.icon }}" aria-hidden="true"></i>
+                  <span>{{ item.labelKey | t }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </nav>
+
+    @if (auth.user(); as user) {
+      <div class="sidebar-user">
+        <span class="avatar">{{ initials() }}</span>
+        <div class="min-w-0 flex-grow-1">
+          <div class="user-name text-truncate">{{ user.fullName || user.username }}</div>
+          <div class="user-role text-truncate">{{ '@' + user.username }}</div>
+        </div>
+        <a routerLink="/logout" class="icon-btn on-dark" [attr.aria-label]="'nav.logout' | t" [title]="'nav.logout' | t">
+          <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    }
+  </aside>
+
+  <button class="backdrop" type="button" tabindex="-1" [attr.aria-label]="'ui.close' | t" (click)="closeMobile()"></button>
+
+  <div class="main">
+    <header class="topbar">
+      <button
+        class="icon-btn"
+        type="button"
+        (click)="toggleSidebar()"
+        aria-controls="app-sidebar"
+        [attr.aria-expanded]="mobileOpen() || !collapsed()"
+        [attr.aria-label]="'ui.menu' | t"
+      >
+        <i class="bi bi-layout-sidebar" aria-hidden="true"></i>
+      </button>
+
+      <a class="topbar-brand" routerLink="/dashboard/home">
+        <span class="brand-logo sm"><i class="bi bi-mortarboard-fill"></i></span>
+        <span>{{ 'app.title' | t }}</span>
+      </a>
+
+      <div class="topbar-actions">
+        <a class="btn btn-app-accent btn-sm d-none d-md-inline-flex align-items-center gap-2" routerLink="/evaluations/new">
+          <i class="bi bi-plus-lg" aria-hidden="true"></i> {{ 'nav.addEvaluation' | t }}
+        </a>
+        <button class="icon-btn" type="button" (click)="i18n.toggle()" [attr.aria-label]="'ui.switchLanguage' | t">
+          <i class="bi bi-translate" aria-hidden="true"></i>
+          <span class="d-none d-sm-inline">{{ i18n.lang() === 'en' ? 'العربية' : 'EN' }}</span>
+        </button>
+        <button class="icon-btn" type="button" (click)="theme.toggle()" [attr.aria-label]="'ui.toggleTheme' | t" [title]="'ui.toggleTheme' | t">
+          <i class="bi" [class.bi-moon-stars]="theme.theme() === 'light'" [class.bi-sun]="theme.theme() === 'dark'" aria-hidden="true"></i>
+        </button>
+        @if (auth.user(); as user) {
+          <a routerLink="/dashboard/me" class="user-chip" [attr.aria-label]="'nav.dashboard' | t">
+            <span class="avatar sm">{{ initials() }}</span>
+            <span class="d-none d-md-inline">{{ user.username }}</span>
+          </a>
+        }
+      </div>
+    </header>
+
+    <main class="content app-rise">
+      <router-outlet />
+    </main>
+
+    <footer class="footer">
+      <span>&copy; 2026 {{ 'app.title' | t }}</span>
+      <a routerLink="/about">{{ 'nav.about' | t }}</a>
+    </footer>
+  </div>
+</div>
+
+<app-ai-chat-widget />

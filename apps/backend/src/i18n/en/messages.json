@@ -1,0 +1,28 @@
+{
+  "welcomeBack": "Welcome back, {username}!",
+  "accountCreated": "Account created successfully! You can now log in.",
+  "loggedOut": "You have been logged out successfully.",
+  "profileUpdated": "Profile updated successfully.",
+  "passwordChanged": "Password changed successfully.",
+  "created": "{entity} created successfully!",
+  "updated": "{entity} updated successfully!",
+  "deleted": "{entity} deleted successfully!",
+  "contactReceived": "Thank you {name}! Your message has been received.",
+  "systemOpened": "System has been opened successfully.",
+  "systemClosed": "System has been closed successfully.",
+  "settingsUpdated": "System settings updated successfully.",
+  "backupCreated": "Database backup created successfully! File: {filename}",
+  "backupRestored": "Database restored successfully from: {filename}",
+  "backupDeleted": "Backup deleted: {filename}",
+  "entities": {
+    "user": "User",
+    "professor": "Professor",
+    "course": "Course",
+    "location": "Location",
+    "participant": "Participant",
+    "trainingSession": "Training session",
+    "trainingParticipant": "Training participant",
+    "evaluation": "Evaluation",
+    "contactMessage": "Contact message"
+  }
+}

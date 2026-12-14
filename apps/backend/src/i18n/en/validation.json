@@ -1,0 +1,21 @@
+{
+  "isNotEmpty": "{property} should not be empty",
+  "isString": "{property} must be a string",
+  "isInt": "{property} must be an integer",
+  "isNumber": "{property} must be a number",
+  "isBoolean": "{property} must be a boolean",
+  "isEmail": "{property} must be a valid email address",
+  "isDateString": "{property} must be a valid date (YYYY-MM-DD)",
+  "isEnum": "{property} must be one of the allowed values",
+  "isIn": "{property} must be one of the allowed values",
+  "isArray": "{property} must be an array",
+  "isOptional": "{property} is invalid",
+  "min": "{property} must not be less than {constraint1}",
+  "max": "{property} must not be greater than {constraint1}",
+  "minLength": "{property} must be at least {constraint1} characters",
+  "maxLength": "{property} must be at most {constraint1} characters",
+  "matches": "{property} has an invalid format",
+  "arrayNotEmpty": "{property} should not be empty",
+  "isPositive": "{property} must be a positive number",
+  "whitelistValidation": "{property} should not exist"
+}

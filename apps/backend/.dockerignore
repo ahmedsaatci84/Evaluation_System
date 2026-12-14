@@ -1,0 +1,9 @@
+node_modules
+dist
+backups
+.env
+*.log
+test
+vitest.config*.ts
+README.md
+AGENTS.md

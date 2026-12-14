@@ -1,0 +1,39 @@
+@if (open()) {
+  <div class="ai-window app-card" role="dialog" [attr.aria-label]="'ai.title' | t">
+    <div class="ai-head">
+      <span class="ai-title"><span class="ai-dot"><i class="bi bi-stars" aria-hidden="true"></i></span> {{ 'ai.title' | t }}</span>
+      <button type="button" class="btn-close btn-close-white" (click)="toggle()" [attr.aria-label]="'ui.close' | t"></button>
+    </div>
+    <div class="ai-body" aria-live="polite">
+      @for (msg of messages(); track $index) {
+        <div class="ai-msg" [class.user]="msg.from === 'user'">
+          <div class="bubble">{{ msg.text }}</div>
+        </div>
+      }
+      @if (sending()) {
+        <div class="ai-msg"><div class="bubble"><span class="spinner-border spinner-border-sm" aria-hidden="true"></span></div></div>
+      }
+      @if (available() === false) {
+        <div class="text-app-muted small text-center mt-2">{{ 'ai.unavailable' | t }}</div>
+      }
+    </div>
+    <form class="ai-foot" (ngSubmit)="send()">
+      <input
+        type="text"
+        class="form-control"
+        [placeholder]="'ai.placeholder' | t"
+        [attr.aria-label]="'ai.placeholder' | t"
+        [ngModel]="draft()"
+        (ngModelChange)="draft.set($event)"
+        name="draft"
+        autocomplete="off"
+      />
+      <button class="btn btn-app-accent" type="submit" [disabled]="sending()" [attr.aria-label]="'ai.title' | t">
+        <i class="bi bi-send flip-x" aria-hidden="true"></i>
+      </button>
+    </form>
+  </div>
+}
+<button type="button" class="ai-fab" (click)="toggle()" [attr.aria-label]="'ai.title' | t" [attr.aria-expanded]="open()">
+  <i class="bi" [class.bi-stars]="!open()" [class.bi-x-lg]="open()" aria-hidden="true"></i>
+</button>
